@@ -1,0 +1,22 @@
+{
+  "raw_avg_bits": 2560000,
+  "sem_avg_bits": 2400,
+  "hyb_avg_bits": 386040,
+  "raw_avg_power_uw": 2880.0,
+  "sem_avg_power_uw": 1.36,
+  "hyb_avg_power_uw": 193.18,
+  "raw_state_acc": 1.0,
+  "sem_state_acc": 1.0,
+  "hyb_state_acc": 1.0,
+  "avg_compression_ratio": 3200.0,
+  "avg_power_saving_pct": 100.0,
+  "avg_encoding_quality": 0.371,
+  "state_accuracy_per_class": {
+    "rest": 1.0,
+    "motor_imagery": 1.0,
+    "visual_attention": 1.0,
+    "working_memory": 1.0,
+    "speech_intent": 1.0
+  },
+  "n_trials": 200
+}

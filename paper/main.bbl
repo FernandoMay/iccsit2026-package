@@ -1,0 +1,143 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{9}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[Chan(2013)]%
+        {chan2013}
+\bibfield{author}{\bibinfo{person}{Vin et~al. Chan}.}
+  \bibinfo{year}{2013}\natexlab{}.
+\newblock \showarticletitle{A silicon cochlea with automatic gain control}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Biomedical Circuits and
+  Systems}} \bibinfo{volume}{7}, \bibinfo{number}{1} (\bibinfo{year}{2013}),
+  \bibinfo{pages}{1--12}.
+\newblock
+
+
+\bibitem[Liu et~al\mbox{.}(2015)]%
+        {liu2015}
+\bibfield{author}{\bibinfo{person}{Shih-Chii Liu}, \bibinfo{person}{Tobi
+  Delbruck}, \bibinfo{person}{Giacomo Indiveri}, \bibinfo{person}{Adrian
+  Whatley}, {and} \bibinfo{person}{Rodney Douglas}.}
+  \bibinfo{year}{2015}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{Event-based neuromorphic systems}}.
+\newblock \bibinfo{publisher}{John Wiley \& Sons}.
+\newblock
+
+
+\bibitem[Navajas and Quian~Quiroga(2013)]%
+        {navajas2013}
+\bibfield{author}{\bibinfo{person}{Joaquin Navajas} {and}
+  \bibinfo{person}{Rodrigo Quian~Quiroga}.} \bibinfo{year}{2013}\natexlab{}.
+\newblock \showarticletitle{Real-time spike detection and sorting for neural
+  implants}. In \bibinfo{booktitle}{\emph{Neural Engineering (NER), 2013 6th
+  International IEEE/EMBS Conference on}}. IEEE, \bibinfo{pages}{967--970}.
+\newblock
+
+
+\bibitem[{\`O}~Callaghan et~al\mbox{.}(2019)]%
+        {o2019}
+\bibfield{author}{\bibinfo{person}{Eoin {\`O}~Callaghan} {et~al\mbox{.}}}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Compressive sensing for neural recordings: A
+  review}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Neural Systems and
+  Rehabilitation Engineering}} \bibinfo{volume}{27}, \bibinfo{number}{2}
+  (\bibinfo{year}{2019}), \bibinfo{pages}{213--225}.
+\newblock
+
+
+\bibitem[Steinmetz and et~al.(2021)]%
+        {steinmetz2021}
+\bibfield{author}{\bibinfo{person}{Nicholas~A Steinmetz} {and}
+  \bibinfo{person}{et al.}} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Neuropixels 2.0: A miniaturized high-density probe
+  for stable, long-term brain recordings}.
+\newblock \bibinfo{journal}{\emph{Science}} \bibinfo{volume}{372},
+  \bibinfo{number}{6539} (\bibinfo{year}{2021}), \bibinfo{pages}{eabf4588}.
+\newblock
+
+
+\bibitem[Stringer et~al\mbox{.}(2019)]%
+        {stringer2019}
+\bibfield{author}{\bibinfo{person}{Carsen Stringer}, \bibinfo{person}{Marius
+  Pachitariu}, \bibinfo{person}{Nicholas Steinmetz}, \bibinfo{person}{Matteo
+  Carandini}, {and} \bibinfo{person}{Kenneth~D Harris}.}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{High-precision coding in visual cortex requires a
+  10-fold reduction in neural variability}.
+\newblock \bibinfo{journal}{\emph{Nature}} \bibinfo{volume}{573},
+  \bibinfo{number}{7774} (\bibinfo{year}{2019}), \bibinfo{pages}{374--380}.
+\newblock
+
+
+\bibitem[Xie et~al\mbox{.}(2021)]%
+        {xie2021}
+\bibfield{author}{\bibinfo{person}{Huiqin Xie}, \bibinfo{person}{Zhijin Qin},
+  \bibinfo{person}{Xiaoming Tao}, {and} \bibinfo{person}{Khaled~B Letaief}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Semantic communication: A new paradigm for
+  intelligent and efficient communication}.
+\newblock \bibinfo{journal}{\emph{IEEE Wireless Communications}}
+  \bibinfo{volume}{28}, \bibinfo{number}{5} (\bibinfo{year}{2021}),
+  \bibinfo{pages}{178--185}.
+\newblock
+
+
+\bibitem[Yang et~al\mbox{.}(2020)]%
+        {yang2020}
+\bibfield{author}{\bibinfo{person}{Jianxiong Yang} {et~al\mbox{.}}}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{A sub-microwatt neuromorphic processor for
+  implantable neural decoding}. In \bibinfo{booktitle}{\emph{2020 IEEE
+  International Symposium on Circuits and Systems (ISCAS)}}. IEEE,
+  \bibinfo{pages}{1--5}.
+\newblock
+
+
+\bibitem[Zhang et~al\mbox{.}(2015)]%
+        {zhang2015}
+\bibfield{author}{\bibinfo{person}{Jie Zhang} {et~al\mbox{.}}}
+  \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Compressive sensing for neural recordings:
+  Optimizing the measurement matrix}.
+\newblock \bibinfo{journal}{\emph{Journal of Neural Engineering}}
+  \bibinfo{volume}{12}, \bibinfo{number}{3} (\bibinfo{year}{2015}),
+  \bibinfo{pages}{036001}.
+\newblock
+
+
+\end{thebibliography}

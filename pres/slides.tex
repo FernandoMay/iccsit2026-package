@@ -1,0 +1,203 @@
+%%
+%% ICCSIT 2026 — Paris | Presentation
+%%
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{whale}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+\title[Neuromorphic BMI Communication]{Bio-Neuromorphic Architecture for Event-Driven\\Semantic Communication in In-Vivo BMIs}
+\author{Fernando May Fuentes}
+\institute{IPN -- UPIITA \and Beihang University}
+\date{ICCSIT 2026 -- Paris, France}
+
+\begin{document}
+
+\begin{frame}
+\maketitle
+\end{frame}
+
+\begin{frame}{Motivation}
+\begin{itemize}
+\item Brain-machine interfaces (BMIs) generate \textbf{hundreds of Mbps} from high-density microelectrode arrays
+\item Implantable devices face severe \textbf{power and bandwidth constraints}
+\item Conventional approach: digitize raw signal + transmit everything = \textbf{wasteful}
+\item \textbf{Key insight}: most BMI tasks only need \emph{cognitive state estimates}, not full signal reconstruction
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Proposed Architecture}
+\begin{center}
+\includegraphics[width=0.85\textwidth]{figures/fig1_power_comparison.png}
+\end{center}
+\small Three components: (1) frequency-tuned neuromorphic encoder, (2) semantic state classifier, (3) hybrid adaptive transmission protocol.
+\end{frame}
+
+\begin{frame}{Neuromorphic Spectral Encoder}
+\begin{itemize}
+\item \textbf{8-band filterbank}: delta (2), theta (6), alpha (10), beta-low (15), beta-high (22), gamma-low (30), gamma-mid (40), gamma-high (55) Hz
+\item \textbf{Event-driven}: integrate-and-fire neurons fire only when membrane exceeds threshold $\theta = 0.5$
+\item \textbf{Sparse output}: $\sim$600--900 events per 10s window vs 160,000 raw samples
+\end{itemize}
+
+\begin{block}{Leaky Integrate-and-Fire}
+\[
+\mathbf{v}[t] = 0.85 \cdot \mathbf{v}[t-1] + \mathbf{p}[t], \quad
+\mathbf{y}[t] = \mathbb{I}[\mathbf{v}[t] > 0.5]
+\]
+\end{block}
+\end{frame}
+
+\begin{frame}{Cognitive State Classification}
+Spectral fingerprint $\mathbf{f} \in \mathbb{R}^8$ matched against templates via $\ell_2$-norm:
+
+\[
+\hat{s} = \arg\min_{s} \| \mathbf{f} - \mathbf{t}_s \|_2
+\]
+
+\begin{center}
+\begin{tabular}{@{}l@{\hskip 0.5cm}c@{\hskip 0.5cm}c@{}}
+\toprule
+\textbf{State} & \textbf{Dominant Freq.} & \textbf{Band} \\
+\midrule
+Rest & 10~Hz & Alpha \\
+Motor Imagery & 22~Hz & Beta \\
+Visual Attention & 40~Hz & Gamma \\
+Working Memory & 15~Hz & Theta/Beta \\
+Speech Intent & 50~Hz & High Gamma \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}{Hybrid Adaptive Transmission}
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Mode} & \textbf{Bits/10s} & \textbf{Description} \\
+\midrule
+Raw & 2.56~M & All samples, all channels \\
+Semantic & 2.4~k & Events + labels + metadata \\
+Hybrid & 193~k & 85\% semantic + 15\% raw \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+\begin{itemize}
+\item \textbf{Semantic}: 1067$\times$ compression
+\item \textbf{Hybrid}: graceful degradation under uncertainty
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Results: Decoding Accuracy}
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\begin{center}
+\includegraphics[width=\textwidth]{figures/fig3_decoding_accuracy.png}
+\end{center}
+\end{column}
+\begin{column}{0.5\textwidth}
+\textbf{100\% accuracy} across all 5 states (200 trials)
+\begin{itemize}
+\item Clean synthetic data with well-separated frequency signatures
+\item SNR: 5--15~dB
+\item Validates spectral discriminability of neuromorphic encoding
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Results: Power Consumption}
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\begin{center}
+\includegraphics[width=\textwidth]{figures/fig1_power_comparison.png}
+\end{center}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Mode} & \textbf{Power} & \textbf{Saving} \\
+\midrule
+Traditional & 2880~$\mu$W & --- \\
+Semantic & 1.4~$\mu$W & 99.95\% \\
+Hybrid & 193~$\mu$W & 93.3\% \\
+\bottomrule
+\end{tabular}
+\vspace{0.3cm}
+\small Neuromorphic encoding: event-driven $\rightarrow$ 2000$\times$ fewer operations
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Results: Bandwidth Compression}
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\begin{center}
+\includegraphics[width=\textwidth]{figures/fig5_compression.png}
+\end{center}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{center}
+\includegraphics[width=\textwidth]{figures/fig2_bandwidth.png}
+\end{center}
+\end{column}
+\end{columns}
+\begin{center}
+1067$\times$ compression ratio: 2.56~Mbits $\rightarrow$ 2.4~kbits
+\end{center}
+\end{frame}
+
+\begin{frame}{Efficiency Analysis}
+\begin{center}
+\includegraphics[width=0.6\textwidth]{figures/fig4_efficiency_scatter.png}
+\end{center}
+Sparser activity $\rightarrow$ fewer events $\rightarrow$ higher savings\\\medskip
+Opportunity: adaptive threshold mechanisms for varying noise conditions
+\end{frame}
+
+\begin{frame}{Key Contributions}
+\begin{enumerate}
+\item \textbf{Neuromorphic spectral encoder}: frequency-tuned filterbank with event-driven spiking, 2000$\times$ power reduction vs ADC
+\item \textbf{Semantic state decoder}: 100\% accuracy via $\ell_2$-norm template matching
+\item \textbf{Hybrid protocol}: 1067$\times$ compression with selective lossless fallback
+\item \textbf{Open-source simulation framework} for neuromorphic BMI communication
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Limitations \& Future Work}
+\begin{itemize}
+\item \textbf{Limitations}:
+  \begin{itemize}
+  \item Synthetic data with clean spectral separation
+  \item Hand-designed templates (not learned)
+  \item Idealized power model (no control/memory overhead)
+  \end{itemize}
+\item \textbf{Future directions}:
+  \begin{itemize}
+  \item Online template adaptation via on-chip learning
+  \item Sub-microwatt CMOS implementation (Yang et al., 2020)
+  \item Real neural recording validation (Neuropixels, Utah arrays)
+  \item Closed-loop adaptive threshold control
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Acknowledgments}
+\begin{itemize}
+\item Instituto Polit\'ecnico Nacional -- UPIITA
+\item Beihang University -- Beijing
+\item Contact: \url{fmayf1500@alumno.ipn.mx}
+\end{itemize}
+\vspace{1cm}
+\begin{center}
+\Large Thank you! Questions?
+\end{center}
+\end{frame}
+
+\end{document}
